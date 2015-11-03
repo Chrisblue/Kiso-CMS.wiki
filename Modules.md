@@ -100,6 +100,7 @@ POS 1:
 
 U : Associated with a certain user ID
 G : Associated with a certain user_group ID
+K : Associated with a key-representationn
 
 POS 2-X:
 

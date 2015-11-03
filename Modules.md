@@ -96,14 +96,16 @@ Panel routes are only accessible via the administration interface. They are alwa
 
 The permission is a combination of several characters:
 
-POS 1:
+**POS 1:**
 
-U : Associated with a certain user ID
-G : Associated with a certain user_group ID
-K : Associated with a key-representation
+`U : Associated with a certain user ID`
 
-POS 2-X:
+`G : Associated with a certain user_group ID`
 
-The ID-representation of the specified type of position 1.
+`K : Associated with a key-representation`
+
+**POS 2-X:**
+
+`The ID-representation of the specified type of position 1.`
 
 If no permission parameter is set, the panel route will be only accessible via Group ID 1 (Root)

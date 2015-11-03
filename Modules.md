@@ -11,13 +11,7 @@ The module.json file inherits all the important data for configuring a module. T
   "name": "MODULE_NAME",
   "controller": "MODULE_CONTROLLER.class",
   "cacheable": false,
-  "package": {
-    "title": "PACKAGE_NAME",
-    "description": "PACKAGE_DESCRIPTION",
-    "version": "PACKAGE_VERSION (FLOAT)",
-    "author": "PACKAGE_AUTHOR",
-    "dependencies": []
-  },
+  "package": {},
   "routes": [],
   "panel": []
 }
@@ -38,6 +32,16 @@ Decides if a module can have cache abilities. If enabled, static files will be c
 # package
 Package information mainly provides the necessary data for installation and updating.
 
+```json
+  "package": {
+    "title": "PACKAGE_NAME",
+    "description": "PACKAGE_DESCRIPTION",
+    "version": "PACKAGE_VERSION (FLOAT)",
+    "author": "PACKAGE_AUTHOR",
+    "dependencies": []
+  }
+```
+
 ### title
 A user friendly version of your module's name.
 
@@ -49,3 +53,56 @@ The version of your module. Don't forget to increase the number when updating yo
 
 ### author
 The author of the module.
+
+# routes
+
+Contains an array with data about routes and their associated templates and functions, as well as optional configuration for permissions etc.
+
+```json
+{
+  "function": "REQUIRED",
+  "template": "OPTIONAL",
+  "method": ["OPTIONAL"],
+  "variables": ["OPTIONAL"]
+}
+```
+
+### function
+
+Binds a route to a specific function specified in the modules controller object. A route can be automatically called via `/ROOT/MODULE_NAME/FUNCTION`. This follows the specifications of module based route mapping which is the pillar of Kiso's main strucuture.
+
+### template
+
+Specifies the template used after the route is called. If no template is set, CORE will search for a template named after the called function. As a fallback for non-available templates, the placeholder template will be used. This event will also be logged.
+
+### method
+
+Normally, all routes will be accessible via GET. However, if you require a POST-request or both, you can specify these methods here.
+
+### variables
+
+In addition to any other parameters, an array of variables can be specified. They are treated as GET-Variables and follow a specific order: `/ROOT/MODULE_NAME/FUNCTION/VARIABLE N/VARIABLE N+1/VARIABLE ...`
+
+# panel
+
+Panel routes are only accessible via the administration interface. They are always capable of handling GET- and POST-requests and will automatically use the template associated with the function name. Unless normal routes, panel routes only have one optional parameter: The permission parameter.
+
+```json
+{
+"function":"REQUIRED",
+"permission":"OPTIONAL"
+}
+```
+
+The permission is a combination of several characters:
+
+POS 1:
+
+U : Associated with a certain user ID
+G : Associated with a certain user_group ID
+
+POS 2-X:
+
+The ID-representation of the specified type of position 1.
+
+If no permission parameter is set, the panel route will be only accessible via Group ID 1 (Root)
